@@ -1,4 +1,4 @@
-nr=int("41")
+nr=int("41")    #typecast
 print(type(nr))
 
 print(str(False))
