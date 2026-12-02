@@ -7,13 +7,13 @@ class Person:
         self.weight:float=weight
 
     def walk(self):
-        print('A person acan walk with a velocity of 5km/h approximately!')
+        print('A person can walk with a velocity of 5km/h approximately!')
 
     def eat(self):
         print('a person should eat three times a day!')
         self.weight+=0.5
 
-    def sleep(self)
+    def sleep(self):
         print('A person should sleep about 8 hours a day with lights of')
 
 
