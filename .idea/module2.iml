@@ -5,7 +5,7 @@
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/package6/.venv" />
     </content>
-    <orderEntry type="jdk" jdkName="Python 3.12 (python-advanced)" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="C:\xampp\htdocs\htdocs\python-advanced\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
