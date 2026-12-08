@@ -44,14 +44,14 @@ class Foolball(Sport):
 
 
 
+    @property
+    def score(self):
+        return f"{self.__host_team} 3 - 1 {self.__away_team}"
 
 
+f1=Foolball('Football',22,90,'Inter','Juventus')
+f1.__setattr__('host_team','Milan')
+print(f1.__getattr__('host_team'))
+print(f1.score)
 
 
-
-
-
-
-
-
-f1=Football()
