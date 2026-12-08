@@ -11,13 +11,13 @@ class Printable(ABC):
 class Book(Printable):
     def __init__(self,no_page,title,author):
         super().__init__()
-        self.no_pages=no_pages
+        self.no_page=no_page
         self.title=title
         self.author=author
 
 
     def print_info(self):
-        return f"Book with title: {self.title} by {self.author}, contains {self.no_pages} pages"
+        return f"Book with title: {self.title} by {self.author}, contains {self.no_page} pages"
 
 book=Book(250,"Process","Franz Kafka")
 print(book.print_info())
