@@ -1,38 +1,37 @@
 import os
 from typing import List
 
-from script import example
+def sample():
+    file_path='./example1.txt'
+    if os.path.isfile(file_path):
+        file=open(file=file_path,mode='r')
 
-file_path='./example1.txt'
-if os.path.isfile(file_path):
-    file=open(file=file_path,mode='r')
-
-    content=file.read()
-    print(content)
-    file.close()
-else:
-    file=open(file_path,'x')
-    file.write("We created a file")
-    file.close()
-
-
-with open('./example.txt','r') as f:
-    print(f.readlines())
-
-with open("./example.txt",'a') as a:
-    a.write('\nAppend a piece of text!\n')
-
-with open(file_path,'w') as write_oper:
-    write_oper.write("11Test file111\n")
+        content=file.read()
+        print(content)
+        file.close()
+    else:
+        file=open(file_path,'x')
+        file.write("We created a file")
+        file.close()
 
 
-lines:List[str]=['First Line\n',"Second Line\n",'Below we append new text\n']
+    with open('./example.txt','r') as f:
+       print(f.readlines())
 
-with open("new_file.txt",'w+')as new:
-    content=open("./example.txt",'r').readlines()
-    for line in content:
-        lines.append(line)
-    new.writelines(lines)
+    with open("./example.txt",'a') as a:
+       a.write('\nAppend a piece of text!\n')
+
+    with open(file_path,'w') as write_oper:
+       write_oper.write("11Test file111\n")
+
+
+    lines:List[str]=['First Line\n',"Second Line\n",'Below we append new text\n']
+
+    with open("new_file.txt",'w+')as new:
+       content=open("./example.txt",'r').readlines()
+       for line in content:
+           lines.append(line)
+       new.writelines(lines)
 
 def seek_for_line(char_index,fp)->None:
     with open(fp,'r') as file_r:
@@ -56,10 +55,10 @@ def string_operations1():
     #replace, split, strip
     with open("new_file.txt", "r+") as string:
         content=string.read()
-        content=content.replace('Line','linje')
+        content=content.replace('Line','Linje')
         content = content.replace('','')
         content = content.replace('\n','')
-        pring(content)
+        print(content)
 
 def string_operations2():
     s= "  xyz"
@@ -69,6 +68,16 @@ def string_operations2():
         content = string.read()
         content=content.split() # by default e merr space si ndares
         for word in content:
-            print(content)
+            print(word)
 
+def main()->None:
+    #seek_for_lines(25,'./example.txt'
 
+    #binary_data=b'This is some binary data'
+    #write_binary(binary_data)
+    #read_binary()
+    string_operations2()
+    string_operations2()
+
+if __name__=="__main__":
+    main()
