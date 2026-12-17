@@ -2,54 +2,54 @@
 from abc import ABC, abstractmethod
 
 
-class Course:
-    def __init__(self, name, no_students, hours):
+class Product:
+    def __init__(self, name, stock, price):
         self.name = name
-        self.no_students = no_students
-        self.hours = hours
+        self.stock = stock
+        self.price = price
 
-    def decrease_students(self, number):
-        if self.no_students > number:
-            if self.hours <= 60:
-                self.no_students -= number
+    def decrease_stock(self, number):
+        if self.stock > number:
+            if self.price <= 1000:
+                self.stock -= number
             else:
-                print("Course hours should be less or equal to 60")
+                print("Product price should be less or equal to 1000")
         else:
-            print("The number is larger than actual students")
-            self.no_students -= 1
+            print("The number is larger than actual stock")
+            self.stock -= 1
 
 
-class ProgrammingCourse(Course):
-    def __init__(self, name, no_students, hours, teacher, language):
-        super().__init__(name, no_students, hours)
+class ElectronicProduct(Product):
+    def __init__(self, name, stock, price, brand, color):
+        super().__init__(name, stock, price)
 
-        self.__teacher = teacher
-        self.__language = language
+        self.__brand = brand
+        self.__color = color
 
     def __getattr__(self, item):
-        if item == "teacher":
-            return self.__teacher
-        elif item == "language":
-            return self.__language
+        if item == "brand":
+            return self.__brand
+        elif item == "color":
+            return self.__color
         else:
             return "No attributes found"
 
     def __setattr__(self, key, value):
-        if key == "teacher":
-            object.__setattr__(self, '_ProgrammingCourse__teacher', value)
+        if key == "brand":
+            object.__setattr__(self, '_ElectronicProduct__brand', value)
 
-        elif key == "language":
-            object.__setattr__(self, '_ProgrammingCourse__language', value)
+        elif key == "color":
+            object.__setattr__(self, '_ElectronicProduct__color', value)
 
         else:
             object.__setattr__(self, key, value)
 
-    def change_teacher(self, teacher):
-        self.teacher = teacher
+    def change_brand(self, brand):
+        self.brand = brand
 
     @property
-    def course_info(self):
-        return f"{self.name}: {self.__language} with {self.__teacher}"
+    def product_info(self):
+        return f"{self.name}: {self.__brand} in {self.__color}"
 
 
 class Printable(ABC):
@@ -58,37 +58,37 @@ class Printable(ABC):
         pass
 
 
-class CourseInfo(Printable):
-    def __init__(self, name, teacher, students):
+class ProductInfo(Printable):
+    def __init__(self, name, brand, stock):
         super().__init__()
         self.name = name
-        self.teacher = teacher
-        self.students = students
+        self.brand = brand
+        self.stock = stock
 
     def print_info(self):
-        return f"Course: {self.name}, Teacher: {self.teacher}, Students: {self.students}"
+        return f"Product: {self.name}, Brand: {self.brand}, Stock: {self.stock}"
 
 
 # Creating objects
 
-c1 = ProgrammingCourse(
-    "Programming",
+p1 = ElectronicProduct(
+    "Laptop",
     30,
-    45,
-    "John",
-    "Python"
+    800,
+    "HP",
+    "Black"
 )
 
-print(c1.course_info)
+print(p1.product_info)
 
-c1.__setattr__("teacher", "David")
+p1.__setattr__("brand", "Dell")
 
-print(c1.__getattr__("teacher"))
+print(p1.__getattr__("brand"))
 
-c1.decrease_students(5)
+p1.decrease_stock(5)
 
-print(c1.no_students)
+print(p1.stock)
 
-info = CourseInfo("Programming", "David", 25)
+info = ProductInfo("Laptop", "Dell", 25)
 
 print(info.print_info())
