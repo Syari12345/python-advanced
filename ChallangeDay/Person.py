@@ -1,6 +1,7 @@
 
 from abc import ABC, abstractmethod
 
+
 class Person(ABC):
     def __init__(self, name, age, weight, height):
         self.name = name
@@ -24,9 +25,9 @@ class Adult(Person):
 
         if bmi < 18.5:
             return "Underweight"
-        elif bmi < 18.5 <= bmi < 24.9:
+        elif bmi < 25:
             return "Normal weight"
-        elif bmi < 24.9 <= bmi < 29.9:
+        elif bmi < 30:
             return "Overweight"
         else:
             return "Obese"
@@ -40,27 +41,31 @@ class Child(Person):
         bmi = self.calculate_bmi()
 
         if bmi < 14:
-            return "Underweight"
+            return "underweight"
         elif bmi < 19:
             return "Normal weight"
         elif bmi < 25:
-            return "Overweight"
+            return "Oveweight"
         else:
-            return "Obese"
+            return "obese"
 
 
-A1 = Adult("Ana", 23, 170, 1.75)
+def main():
+    name = input("name: ")
+    age = int(input("age:"))
+    height = float(input("height"))
+    weight = float(input("weight: "))
 
-print(A1.name, A1.calculate_bmi())
-print(A1.get_bmi_category())
+    if age < 18:
+        person = Child(name, age, weight, height)
+    else:
+        person = Adult(name, age, weight, height)
 
-C1 = Child('Ari',13,)
+    print("bmi:", round(person.calculate_bmi(), 2))
+    print("Category", person.get_bmi_category())
 
-
-
-
-
-
+if __name__ == "__main__":
+    main()
 
 
 
